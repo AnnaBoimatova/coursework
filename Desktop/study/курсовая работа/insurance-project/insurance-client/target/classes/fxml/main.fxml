@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.insurance.client.MainController" spacing="20" style="-fx-padding:20">
+    <MenuBar>
+        <Menu text="Справка">
+            <MenuItem text="Об авторе" onAction="#showAbout"/>
+        </Menu>
+    </MenuBar>
+
+    <Label text="Информационно-справочная система страховой компании" style="-fx-font-size:24; -fx-font-weight:bold"/>
+
+    <TabPane>
+        <Tab text="Продукты"><TextArea text="ОСАГО — 12990₽\nДМС — 45900₽\nКАСКО — 52000₽" editable="false"/></Tab>
+        <Tab text="Акции"><TextArea text="• Скидка 20% на ДМС\n• Семейный пакет ОСАГО" editable="false"/></Tab>
+        <Tab text="FAQ"><TextArea text="• Как оформить? — Онлайн или в офисе\n• Что при ДТП? — Звонить нам" editable="false"/></Tab>
+        <Tab text="Статистика"><TextArea text="Москва — 12 офисов\nСанкт-Петербург — 8 офисов" editable="false"/></Tab>
+        <Tab text="Админка"><Label text="CRUD через Swagger: http://localhost:8080/swagger-ui.html"/></Tab>
+    </TabPane>
+</VBox>

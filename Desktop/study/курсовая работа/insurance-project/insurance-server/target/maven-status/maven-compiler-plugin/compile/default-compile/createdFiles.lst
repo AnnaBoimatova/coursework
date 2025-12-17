@@ -1,0 +1,10 @@
+com/example/insurance/repository/PromotionRepository.class
+com/example/insurance/model/Location.class
+com/example/insurance/model/Promotion.class
+com/example/insurance/controller/ApiController.class
+com/example/insurance/repository/ProductRepository.class
+com/example/insurance/model/InsuranceProduct.class
+com/example/insurance/model/Faq.class
+com/example/insurance/repository/FaqRepository.class
+com/example/insurance/Application.class
+com/example/insurance/repository/LocationRepository.class

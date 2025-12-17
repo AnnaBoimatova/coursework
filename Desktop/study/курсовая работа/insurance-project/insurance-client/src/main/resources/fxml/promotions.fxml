@@ -1,0 +1,9 @@
+<!-- promotions.fxml -->
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.insurance.client.controller.PromotionsController">
+    <TableView fx:id="table">
+        <columns>
+            <TableColumn text="Акция" prefWidth="300"><cellValueFactory><PropertyValueFactory property="title"/></cellValueFactory></TableColumn>
+            <TableColumn text="Описание" prefWidth="400"><cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+</VBox>

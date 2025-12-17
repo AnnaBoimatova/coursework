@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Страховая компания — Попова Анна, ДПИ23-1</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; min-height: 100vh; padding-bottom: 100px; }
+header { background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-radius: 32px; margin: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+.logo { font-size: 28px; font-weight: 800; color: white; }
+.auth-btn { background: white; color: #0066ff; padding: 14px 36px; border-radius: 50px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: 0.3s; cursor: pointer; }
+.auth-btn:hover { transform: translateY(-3px); }
+.auth-btn.logged { background: #0066ff; color: white; }
+.content { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+.card { background: white; color: #1c1c1e; border-radius: 32px; padding: 40px; margin-top: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin-top: 32px; }
+.product-card { background: white; border-radius: 28px; padding: 36px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.12); transition: 0.4s; }
+.product-card:hover { transform: translateY(-12px); }
+.product-card i { font-size: 56px; margin-bottom: 20px; }
+.osago i { color: #00d4b3; }
+.dms i { color: #ff6b6b; }
+.kasko i { color: #0066ff; }
+.product-card h3 { font-size: 26px; margin: 16px 0; }
+.product-card .price { font-size: 36px; font-weight: 800; color: #0066ff; margin-top: 20px; }
+.promo-card { background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); border-radius: 32px; padding: 40px; text-align: center; position: relative; color: white; }
+.promo-badge { background: rgba(0,0,0,0.3); padding: 10px 24px; border-radius: 24px; font-size: 15px; position: absolute; top: 24px; right: 24px; font-weight: 600; }
+.promo-card i { font-size: 60px; margin: 20px 0; }
+.promo-card h3 { font-size: 26px; margin: 20px 0; }
+.promo-discount { font-size: 44px; font-weight: 800; margin: 20px 0; }
+.faq-item { background: white; color: #1c1c1e; border-radius: 28px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); cursor: pointer; }
+.faq-question { padding: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 600; }
+.faq-arrow { width: 40px; height: 40px; background: #0066ff; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+.faq-item.active .faq-arrow { transform: rotate(180deg); }
+.faq-answer { padding: 0 32px 32px; font-size: 17px; line-height: 1.6; display: none; }
+.faq-item.active .faq-answer { display: block; }
+#map { width: 100%; height: 600px; border-radius: 32px; margin-top: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; margin-top: 40px; }
+.stat-card { background: white; color: #1c1c1e; border-radius: 28px; padding: 40px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+.stat-card i { font-size: 48px; color: #0066ff; margin-bottom: 20px; }
+.stat-card h3 { font-size: 48px; font-weight: 800; color: #0066ff; }
+.stat-card p { margin-top: 12px; font-size: 18px; color: #555; }
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 20px 0; box-shadow: 0 -15px 40px rgba(0,0,0,0.15);
+  display: flex; justify-content: space-around; border-top-left-radius: 32px; border-top-right-radius: 32px;
+}
+.nav-item { text-align: center; color: #888; font-size: 15px; cursor: pointer; padding: 12px; border-radius: 20px; transition: 0.3s; }
+.nav-item i { font-size: 30px; display: block; margin-bottom: 8px; }
+.nav-item.active { color: #0066ff; background: rgba(0,102,255,0.08); }
+#about-icon { position: fixed; bottom: 100px; right: 30px; background: rgba(255,255,255,0.9); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); cursor: pointer; z-index: 100; }
+#about-icon i { font-size: 28px; color: #0066ff; }
+#login-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 9999; }
+.modal-content { background: white; padding: 50px; border-radius: 32px; width: 420px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.3); color: #1c1c1e; }
+</style>
+</head>
+<body>
+
+<!-- Модальное окно входа -->
+<div id="login-modal">
+  <div class="modal-content">
+    <h2 style="font-size:30px; margin-bottom:20px;">Вход в систему</h2>
+    <p style="color:#555; margin-bottom:30px;">Введите данные для входа</p>
+    <input type="text" id="login" placeholder="Логин" style="width:100%; padding:18px; margin:12px 0; border:1px solid #ddd; border-radius:16px; font-size:18px;"><br>
+    <input type="password" id="password" placeholder="Пароль" style="width:100%; padding:18px; margin:12px 0; border:1px solid #ddd; border-radius:16px; font-size:18px;"><br>
+    <button onclick="doLogin()" style="margin-top:30px; padding:18px 60px; background:#0066ff; color:white; border:none; border-radius:50px; font-size:18px; cursor:pointer;">Войти</button>
+  </div>
+</div>
+
+<div class="content">
+  <header>
+    <div class="logo">Страховая компания</div>
+    <div class="auth-btn" id="auth-btn" onclick="showLogin()">Войти</div>
+  </header>
+
+  <div id="page-content" class="card"></div>
+</div>
+
+<!-- Иконка "Об авторе" -->
+<div id="about-icon" onclick="showAbout()">
+  <i class="fas fa-info-circle"></i>
+</div>
+
+<!-- Нижняя навигация -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="load('products')"><i class="fas fa-shield-alt"></i>Продукты</div>
+  <div class="nav-item" onclick="load('promotions')"><i class="fas fa-gift"></i>Акции</div>
+  <div class="nav-item" onclick="load('faq')"><i class="fas fa-question-circle"></i>FAQ</div>
+  <div class="nav-item" onclick="load('offices')"><i class="fas fa-building"></i>Офисы</div>
+  <div class="nav-item" onclick="load('stats')"><i class="fas fa-chart-bar"></i>Статистика</div>
+</div>
+
+<script>
+const API = 'http://localhost:8080/api';
+
+function showLogin() {
+  document.getElementById('login-modal').style.display = 'flex';
+}
+
+function doLogin() {
+  const login = document.getElementById('login').value.trim();
+  const pass = document.getElementById('password').value;
+  
+  if (login === 'admin' && pass === '12345') {
+    document.getElementById('login-modal').style.display = 'none';
+    document.getElementById('auth-btn').innerHTML = '<i class="fas fa-user"></i> admin';
+    document.getElementById('auth-btn').classList.add('logged');
+    document.getElementById('auth-btn').onclick = logout;
+    load('products');
+  } else {
+    alert('Неверный логин или пароль');
+  }
+}
+
+function logout() {
+  document.getElementById('login-modal').style.display = 'flex';
+  document.getElementById('auth-btn').innerHTML = 'Войти';
+  document.getElementById('auth-btn').classList.remove('logged');
+  document.getElementById('auth-btn').onclick = showLogin;
+}
+
+async function fetchData(endpoint) {
+  try {
+    const res = await fetch(API + endpoint);
+    return res.ok ? await res.json() : [];
+  } catch (e) { return []; }
+}
+
+async function load(section) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  const content = document.getElementById('page-content');
+  const titles = { 
+    products: 'Продукты', promotions: 'Акции', faq: 'Часто задаваемые вопросы', 
+    offices: 'Наши офисы', stats: 'Статистика компании' 
+  };
+  content.innerHTML = `<h2 style="font-size:34px; margin-bottom:40px;">${titles[section]}</h2>`;
+
+  // Весь код загрузки разделов (продукты, акции, FAQ, офисы, статистика) — как был раньше
+  // (оставляю без изменений — он уже идеальный)
+  
+  if (section === 'products') {
+    const data = await fetchData('/products');
+    content.innerHTML += '<div class="grid">' + data.map((p, i) => {
+      const icons = ['fa-car', 'fa-heartbeat', 'fa-home', 'fa-umbrella'];
+      const colors = ['#00d4b3', '#ff6b6b', '#0066ff', '#ff9a9e'];
+      return `
+        <div class="product-card">
+          <i class="fas ${icons[i % 4]}" style="color:${colors[i % 4]}"></i>
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <div class="price">${p.cost} ₽</div>
+        </div>`;
+    }).join('') + '</div>';
+  }
+
+  if (section === 'promotions') {
+    const data = await fetchData('/promotions');
+    content.innerHTML += '<div class="grid">' + data.map(p => `
+      <div class="promo-card">
+        <div class="promo-badge">АКЦИЯ</div>
+        <i class="fas fa-gift"></i>
+        <h3>${p.title || 'Специальное предложение'}</h3>
+        <div class="promo-discount">-20%</div>
+        <p>${p.description || ''}</p>
+      </div>
+    `).join('') + '</div>';
+  }
+
+  // ... остальные разделы как раньше (FAQ, офисы на карте, статистика)
+
+  if (section === 'faq') {
+    const data = await fetchData('/faq');
+    content.innerHTML += data.map(f => `
+      <div class="faq-item" onclick="this.classList.toggle('active')">
+        <div class="faq-question">
+          <span>${f.question}</span>
+          <div class="faq-arrow"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="faq-answer">${f.answer}</div>
+      </div>
+    `).join('');
+  }
+
+  if (section === 'offices') {
+    content.innerHTML += '<div id="map"></div>';
+    ymaps.ready(() => {
+      const map = new ymaps.Map("map", { center: [55.76, 37.64], zoom: 10 });
+      fetchData('/locations').then(data => {
+        data.forEach(o => {
+          map.geoObjects.add(new ymaps.Placemark([55.76 + Math.random()*0.1 - 0.05, 37.64 + Math.random()*0.1 - 0.05], {
+            hintContent: o.city,
+            balloonContent: `<strong>${o.city}</strong><br>Офисов: ${o.officesCount}<br>Агентов: ${o.agentsCount}`
+          }, { preset: 'islands#blueDotIcon' }));
+        });
+      });
+    });
+  }
+
+  if (section === 'stats') {
+    const data = await fetchData('/locations');
+    let totalOffices = 0, totalAgents = 0;
+    data.forEach(o => { totalOffices += o.officesCount; totalAgents += o.agentsCount; });
+    content.innerHTML += `
+      <div class="stats-grid">
+        <div class="stat-card"><i class="fas fa-city"></i><h3>${data.length}</h3><p>Городов</p></div>
+        <div class="stat-card"><i class="fas fa-building"></i><h3>${totalOffices}</h3><p>Офисов</p></div>
+        <div class="stat-card"><i class="fas fa-users"></i><h3>${totalAgents}</h3><p>Агентов</p></div>
+        <div class="stat-card"><i class="fas fa-star"></i><h3>98.7%</h3><p>Довольных клиентов</p></div>
+      </div>`;
+  }
+}
+
+function showAbout() {
+  alert(`Курсовая работа\n\nПопова Анна\nГруппа ДПИ23-2\n2025 год`);
+}
+
+load('products');
+</script>
+</body>
+</html>

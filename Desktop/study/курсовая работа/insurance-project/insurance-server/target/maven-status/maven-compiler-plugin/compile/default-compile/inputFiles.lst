@@ -1,0 +1,10 @@
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/Application.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/controller/ApiController.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/model/Faq.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/model/InsuranceProduct.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/model/Location.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/model/Promotion.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/repository/FaqRepository.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/repository/LocationRepository.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/repository/ProductRepository.java
+/Users/annapopova/Desktop/study/курсовая работа/insurance-project/insurance-server/src/main/java/com/example/insurance/repository/PromotionRepository.java

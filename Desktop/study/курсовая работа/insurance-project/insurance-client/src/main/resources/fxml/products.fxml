@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.insurance.client.controller.ProductsController">
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Поиск по названию..." HBox.hgrow="ALWAYS"/>
+        <Button text="Найти" onAction="#search"/>
+        <Button text="Все" onAction="#loadAll"/>
+    </HBox>
+    <TableView fx:id="table">
+        <columns>
+            <TableColumn text="Название" prefWidth="250">
+                <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Описание" prefWidth="400">
+                <cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Стоимость" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="cost"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>

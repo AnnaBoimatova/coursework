@@ -1,0 +1,11 @@
+<VBox spacing="15" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.insurance.client.controller.StatsController">
+    <Label text="Статистика офисов и агентов по городам" style="-fx-font-size:16;"/>
+    <TableView fx:id="table">
+        <columns>
+            <TableColumn text="Город" prefWidth="200"><cellValueFactory><PropertyValueFactory property="city"/></cellValueFactory></TableColumn>
+            <TableColumn text="Офисы" prefWidth="100"><cellValueFactory><PropertyValueFactory property="officesCount"/></cellValueFactory></TableColumn>
+            <TableColumn text="Агенты" prefWidth="100"><cellValueFactory><PropertyValueFactory property="agentsCount"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+    <CategoryChart fx:id="chart" title="Офисы по городам" prefHeight="300"/>
+</VBox>

@@ -1,0 +1,8 @@
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.insurance.client.controller.FaqController">
+    <TableView fx:id="table">
+        <columns>
+            <TableColumn text="Вопрос" prefWidth="350"><cellValueFactory><PropertyValueFactory property="question"/></cellValueFactory></TableColumn>
+            <TableColumn text="Ответ" prefWidth="450"><cellValueFactory><PropertyValueFactory property="answer"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+</VBox>
